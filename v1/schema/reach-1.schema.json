@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Section reach, version 1: whether the stream answers from each country",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "period", "verdict", "countries"],
+  "properties": {
+    "v": { "const": 1 },
+    "period": { "const": "2026-11-23" },
+    "verdict": { "enum": ["open", "restricted", "unavailable", "unclear"] },
+    "countries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["DE", "DK", "ES", "FR", "GB", "IE", "NO", "SE", "US"],
+      "properties": { "DE": { "$ref": "#/$defs/country" }, "DK": { "$ref": "#/$defs/country" }, "ES": { "$ref": "#/$defs/country" }, "FR": { "$ref": "#/$defs/country" }, "GB": { "$ref": "#/$defs/country" }, "IE": { "$ref": "#/$defs/country" }, "NO": { "$ref": "#/$defs/country" }, "SE": { "$ref": "#/$defs/country" }, "US": { "$ref": "#/$defs/country" } }
+    }
+  },
+  "$defs": {
+    "country": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": { "state": { "enum": ["ok", "refused", "failed", "unknown"] } }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Snapshot manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "key_scheme", "period", "sections", "records"],
+  "properties": {
+    "format": { "const": "stream-observations" },
+    "format_version": { "const": "1.0" },
+    "key_scheme": { "const": 1 },
+    "period": { "const": "2026-11-23" },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reach"],
+      "properties": {
+        "reach": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "countries"],
+          "properties": {
+            "version": { "const": "1.0" },
+            "countries": { "const": ["DE", "DK", "ES", "FR", "GB", "IE", "NO", "SE", "US"] }
+          }
+        }
+      }
+    },
+    "records": { "type": "integer", "minimum": 0, "maximum": 1000000 }
+  }
+}

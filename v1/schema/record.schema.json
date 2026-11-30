@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One stream: its key and the sections published for it",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["key", "key_scheme", "reach"],
+  "properties": {
+    "key": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$" },
+    "key_scheme": { "const": 1 },
+    "reach": { "$ref": "reach-1.schema.json" }
+  }
+}
